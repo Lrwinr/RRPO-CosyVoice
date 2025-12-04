@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+
+  <title>RRPO: Robust Reward Policy Optimization for LLM-based Emotional TTS</title>
+  <meta name="generator" content="Jekyll v3.9.0">
+  <meta property="og:title" content="title">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#66ccff">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    p {
+      text-indent: 2em;
+    }
+
+    .method {
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    .explanation {
+      display: inline-block;
+    }
+
+    .centered-table {
+      width: 50%;
+      border-collapse: collapse;
+      box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+      margin-bottom: 20px;
+      background: white;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .centered-table th,
+    .centered-table td {
+      border: 1px solid #ddd;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.85em;
+    }
+
+    .centered-table th {
+      background-color: #f2f2f2;
+      color: #333;
+    }
+
+    .centered-table caption {
+      caption-side: top;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 1.1em;
+    }
+
+    .centered-table tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .model-list {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .model-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .model-name {
+      font-weight: bold;
+      margin-right: 5px;
+      flex: 0 0 auto;
+    }
+
+    .model-description {
+      flex-grow: 1;
+    }
+  </style>
+</head>
+
+<body data-new-gr-c-s-check-loaded="14.1001.0" data-gr-ext-installed="">
+  <section class="page-header">
+  </section>
+
+  <section class="main-content">
+    <h1 id="">
+      <center>RRPO: Robust Reward Policy Optimization <br> for LLM-based Emotional TTS</center>
+    </h1>
+    <center>
+      <font size="4">(Submitted on ICASSP 2026)</font>
+    </center>
+    <br>
+
+    <center><b>
+        <font size="4">Authors</font>
+      </b>: <i>
+        <font size="4">Cong Wang<sup>1,†</sup>, Changfeng Gao<sup>2</sup>, Yang Xiang<sup>2</sup>, Zhihao
+          Du<sup>2</sup>,Keyu An<sup>2</sup>, <br> Han Zhao<sup>2</sup>, Qian Chen<sup>2</sup>, Xiangang Li<sup>2</sup>,
+          Yingming Gao<sup>1</sup>, Ya Li<sup>1,*</sup></font>
+      </i></center>
+    <center>
+      <font size="4"><sup>1</sup>Beijing University of Posts and Telecommunications, Beijing, China</font>
+    </center>
+    <center>
+      <font size="4"><sup>2</sup>Speech Team, Tongyi Lab, Alibaba Group</font>
+    </center>
+    <center>
+      <font size="4"><sup>†</sup>Work performed during the internship at Tongyi Lab</font>
+    </center>
+
+    <br>
+
+    <center>
+      <b>
+        <font size="4">Related Works</font>
+      </b>: <i>
+        <a href="https://github.com/FunAudioLLM/CosyVoice">CosyVoice</a> &
+        <a href="https://www.isca-archive.org/interspeech_2025/gao25d_interspeech.pdf">DiffRO</a>
+    </center>
+    <center><i>
+        <font size="2">(Our method is based on the DiffRO reinforcement learning algorithm within CosyVoice.)</font>
+      </i></center>
+
+    <h2 id="abstract">1. Abstract<a name="abstract"></a></h2>
+    <p>Differentiable reinforcement learning (RL) frameworks like <b>DiffRO</b> offer a powerful approach for
+      controllable
+      text-to-speech (TTS), but are vulnerable to <b>reward hacking</b>, particularly for nuanced tasks like <b>emotion
+        control</b>.
+      The policy model can exploit a vanilla Reward Model (RM) by generating acoustic artifacts to achieve spurious
+      rewards,
+      but at the cost of degrading perceptual quality.
+      To address this, we propose <b>Robust Reward Policy Optimization (RRPO)</b>, a novel framework that employs a
+      <b>hybrid
+        regularization scheme</b>.
+      This scheme develops a <b>robust RM</b> whose reward signal is more reliably aligned with human perception,
+      compelling the
+      policy to abandon detrimental shortcuts and instead learn the complex features of genuine emotions.
+      Our ablation study confirms the enhanced robustness of our RM, as evidenced by its strong cross-lingual
+      generalization.
+      The subjective evaluation demonstrates that this robust RM effectively mitigates reward hacking, leading to
+      significant
+      improvements in both <b>emotional expressiveness</b> and <b>naturalness</b> over all baselines.
+    </p>
+
+    <h2 id="Model Framework">2. Model Framework<a name="Model Framework"></a></h2>
+    <p>
+      <center>
+        <img src="./img/framework.png" width="85%">
+      </center>
+      <caption>
+        <center>
+          <font size="2">Fig. 1. The framework of our proposed Robust Reward Policy Optimization (RRPO).</font>
+        </center>
+      </caption>
+    </p>
+
+
+    <h2>3. LLM-based Emotional TTS Samples <a name="Comparison"></a></h2>
+    <table style="max-width:100%;table-layout: fixed;">
+      <tbody id="tbody_seen">
+      </tbody>
+    </table>
+
+</html>
+<script type="text/javascript">
+  function emotion() {
+    let texts = [
+      ["哼，就这？"],
+      ["别跑啊！"],
+      ["烦死了！"],
+      ["来打我啊！"],
+      ["想打架？我奉陪到底，看看谁先倒下，我可没在怕的！"],
+      ["什么天命？我的命由我不由天，你们这些老古董管不着！"],
+      ["烦死了！就知道唧唧歪歪，能不能说点有用的，别在这儿磨蹭！"],
+      ["放开那个女孩，有什么事冲我来，别欺负弱小，那不是本事！"],
+      ["我的法宝可不是摆设，你们可别小瞧它们，它们可厉害着呢！"],
+      ["不服？那就打到你服为止，直到你心服口服，否则我不会罢休！"],
+      ["谁敢动我朋友，我让他吃不了兜着走，绝不轻饶，我可不是好惹的！"],
+      ["哼，不信我？那咱们就走着瞧，看看谁会后悔，我可不会让你们失望！"],
+      ["你们这群笨蛋，就知道欺负人，有没有点真本事，别光说不练假把式！"],
+      ["我就是我，不一样的烟火，独一无二，谁也别想改变我！"],
+      ["敢惹我，我让你吃不了兜着走，后果自负，别怪我没提醒你！"],
+      ["切，雕虫小技！别拿这些东西出来献丑了，简直浪费时间！"],
+      ["你们这群家伙，烦不烦啊？能不能消停一会儿，别再吵了！"],
+      ["别挡着我的路！再挡路就别怪我不客气了，我可没耐心！"],
+      ["哼，等我长大了，看你们还怎么欺负我，走着瞧，有好戏看！"],
+      ["这就是你们的本事？太让我失望了，不堪一击，弱爆了！"],
+      ["我才不会被你们束缚，我的自由谁也夺不走，别白费力气！"],
+      ["别以为你们是大人就能教训我，我可不吃这套，少废话！"],
+      ["嘿，你那点雕虫小技也敢班门弄斧？简直是自取其辱，别浪费我时间了，你们这些把戏在我眼里根本不值一提，赶紧滚开！"],
+      ["你们这群伪君子，恶心，别装模作样了，你们那点小心思，我早就看穿了，别在我面前演戏，我可不吃这一套，别以为我好骗！"],
+      ["什么了不起的，看我破了它，让你们看看什么是真正的力量，你们那些都是小儿科，根本不值一提，赶紧给我滚远点，别在这儿碍眼！"],
+      ["别以为你们是大人就能教训我，我可不吃这套，我自有我的道理，你们管不着，我的事情我自己做主，用不着你们这些老家伙插手！"],
+      ["你们这群家伙，烦不烦啊？能不能消停一会儿，别老是在我耳边吵吵闹闹的，烦死了，我的耳朵都要被你们吵聋了，赶紧给我闭嘴，不然别怪我动手了！"],
+    ];
+
+    let models = ["SFT", "DiffRO", "RRPO<br>(Ours)"];
+    let models_path = ["SFT", "DiffRO", "RRPO"];
+    let emotions = ["happy", "angry", "sad", "fearful", "disgusted", "surprised"];
+
+    let skip_files = [5, 15, 16, 17, 18, 19, 24, 30, 32, 36, 38];
+
+    let data = `
+      <colgroup>
+        <col style="width: 4%;">  <!-- No. -->
+        <col style="width: 18%;"> <!-- Reference -->
+        <col style="width: 18%;"> <!-- Text -->
+  `;
+
+    models.forEach(function () {
+      data += '<col style="width: 20%;">';
+    });
+
+    data += `</colgroup>
+      <tr>
+        <th><strong>No.</strong></th>
+        <th><strong>Text</strong></th>
+        <th><strong>Reference</strong></th>
+  `;
+
+    models.forEach(function (model) {
+      data += '<th><strong>' + model + '</strong></th>';
+    });
+
+    data += '</tr>';
+
+    let current_file_num = 0;
+
+    texts.forEach(function (scene, index) {
+      let text = scene[0];
+      let scene_data = "";
+
+
+      current_file_num++;
+
+      while (skip_files.includes(current_file_num)) {
+        current_file_num++;
+      }
+
+      let ref_filename = current_file_num + ".wav";
+
+      scene_data += '<tr>';
+
+      scene_data += '<td style="text-align: center; vertical-align: middle;">' + (index + 1) + '</td>';
+
+      // text
+      scene_data += '<td style="font-size: 14px; text-align: left; vertical-align: middle;">' + text + '</td>';
+
+      // Reference
+      scene_data += '<td style="text-align: center; vertical-align: top; padding: 10px;">';
+      emotions.forEach(function (emo) {
+        let audio_src = './raw/demos/' + emo + '/Ref/' + ref_filename;
+
+        scene_data += '<div style="margin-bottom: 8px;">';
+        scene_data += '<div style="font-size: 12px; font-weight: bold; color: #555; margin-bottom: 2px;">' + emo.charAt(0).toUpperCase() + emo.slice(1) + '</div>';
+        scene_data += '<audio controls style="width: 100%; height: 30px;" src="' + audio_src + '"></audio>';
+        scene_data += '</div>';
+      });
+      scene_data += '</td>';
+
+      // model
+      models_path.forEach(function (model) {
+
+        let file_idx = (model === "RRPO") ? (current_file_num - 1) : current_file_num;
+        let current_filename = file_idx + "_0.wav";
+
+        scene_data += '<td style="text-align: center; vertical-align: top; padding: 10px;">';
+
+        emotions.forEach(function (emo) {
+          let audio_src = './raw/demos/' + emo + '/' + model + '/' + current_filename;
+
+          scene_data += '<div style="margin-bottom: 8px;">';
+          scene_data += '<div style="font-size: 12px; font-weight: bold; color: #555; margin-bottom: 2px;">' + emo.charAt(0).toUpperCase() + emo.slice(1) + '</div>';
+          scene_data += '<audio controls style="width: 100%; height: 30px;" src="' + audio_src + '"></audio>';
+          scene_data += '</div>';
+        });
+
+        scene_data += '</td>';
+      });
+      scene_data += '</tr>';
+      data += scene_data;
+    });
+
+    return data;
+  }
+
+  window.onload = function () {
+    document.getElementById('tbody_seen').innerHTML = emotion()
+  }
+</script>
